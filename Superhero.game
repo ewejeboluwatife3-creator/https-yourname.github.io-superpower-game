@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Super Power Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#fff; text-align:center; margin:0; padding:0; }
+    h1 { font-size: clamp(22px, 5vw, 36px); }
+    .card { background:#222; padding:20px; margin:20px auto; width:90%; max-width:360px; border-radius:16px; box-shadow:0 0 10px #000; }
+    button { padding:12px 18px; border:none; border-radius:12px; cursor:pointer; font-size:18px; width:100%; }
+  </style>
+</head>
+<body>
+  <h1>🦸 Super Power Game</h1>
+  <div class="card" id="mainMenu">
+    <p><strong>Mode:</strong> Fighting Game</p>
+    <p><strong>Editor Access:</strong> Locked 🔒 (₦40,000.17)</p>
+    <p id="name">Press Play</p>
+    <p id="power"></p>
+    <p id="stat"></p>
+    <button onclick="startGame()">Play Free</button>
+    <button onclick="openEditor()">Editor 🔒</button>
+  </div>  <div class="card" id="editor" style="display:none;">
+    <h2>🛠 Editor (Locked)</h2>
+    <p>You must pay <strong>₦40,000.17</strong> to unlock the full editor.</p>
+    <ul style="text-align:left;">
+      <li>Add / edit characters</li>
+      <li>Edit stats (1–3000)</li>
+      <li>Edit powers & movement</li>
+      <li>Create custom fighters</li>
+    </ul>
+    <button onclick="payNow()">Pay ₦40,000.17</button>
+    <button onclick="closeEditor()">Back</button>
+  </div>  <script>
+    // SIMPLE DATA (this can grow to 120 later)
+    const characters = [
+      { name: "Superman", power: "Super Strength", movement: "Flight", maxStat: 3000 },
+      { name: "Flash", power: "Super Speed", movement: "Speed Run", maxStat: 2500 },
+      { name: "Batman", power: "Gadgets", movement: "Grapple Jump", maxStat: 2000 }
+    ];
+
+    const movementPowers = [
+      "Flight", "Teleport", "Wall Run", "Speed Run", "Shadow Dash",
+      "High Jump", "Water Walk", "Air Dash", "Phase Shift", "Time Skip",
+      "Gravity Control", "Invisibility Step", "Lightning Dash", "Rocket Boost",
+      "Ice Slide", "Sand Surf", "Beast Leap", "Wind Ride", "Portal Step", "Light Speed"
+    ];
+
+    function startGame() {
+      const pick = characters[Math.floor(Math.random() * characters.length)];
+      const stat = Math.floor(Math.random() * pick.maxStat) + 1;
+
+      document.getElementById("name").innerText = "Name: " + pick.name;
+      document.getElementById("power").innerText = "Power: " + pick.power + " | Move: " + pick.movement;
+      document.getElementById("stat").innerText = "Power Level: " + stat;
+    }
+
+    function openEditor() {
+      document.getElementById("mainMenu").style.display = "none";
+      document.getElementById("editor").style.display = "block";
+    }
+
+    function closeEditor() {
+      document.getElementById("editor").style.display = "none";
+      document.getElementById("mainMenu").style.display = "block";
+    }
+
+    function payNow() {
+      alert("Payment system coming soon!
+Use Paystack / Flutterwave later.");
+    }
+  </script></body>
+</html>
